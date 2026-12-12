@@ -67,6 +67,10 @@ public static class PedidoApiService
         {
             return null;
         }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     public static async Task<Pedido?> ConsultarPedidoAsync(string codigoPedido, string tokenAcceso)
@@ -105,6 +109,10 @@ public static class PedidoApiService
         {
             return null;
         }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     public static async Task<bool> CancelarPedidoAsync(string codigoPedido, string tokenAcceso)
@@ -136,6 +144,10 @@ public static class PedidoApiService
             return false;
         }
         catch (JsonException)
+        {
+            return false;
+        }
+        catch (Exception)
         {
             return false;
         }
@@ -211,7 +223,7 @@ public static class PedidoApiService
             : 0m;
 
     private static string LeerDetalle(string detalle, string etiqueta) =>
-        detalle.Split('\n').FirstOrDefault(linea => linea.StartsWith($"{etiqueta}: ", StringComparison.OrdinalIgnoreCase))?[ (etiqueta.Length + 2)..].Trim() ?? string.Empty;
+        detalle.Split('\n').FirstOrDefault(linea => linea.StartsWith($"{etiqueta}: ", StringComparison.OrdinalIgnoreCase))?[(etiqueta.Length + 2)..].Trim() ?? string.Empty;
 
     private sealed class RespuestaApi
     {
